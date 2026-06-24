@@ -25,6 +25,8 @@ Each phase is solved by **engineering**, not by guessing or by pasting a prompt 
 
 > **Briefs and read-only materials live in the app, not here.** Each phase's brief — and any evidence you only need to *read* (logs, dossiers) — appears on its lock page the moment that phase unlocks. This repo holds only the **runnable** files some phases ask you to fix or implement; the brief tells you which, and when.
 
+> **New here? Read [`spec-template.md`](./spec-template.md) first.** Every phase wants a `spec.md` and the jury scores it. The template shows how to write one that captures *your* reasoning instead of outsourcing the puzzle to your AI — the same skeleton works for all four phases.
+
 The **server is the game master.** It only ever validates an *observable output* (a discovered value or a correctly-formed request). It never reads or scores your code — the **jury + Pandora's Counsel** do that, from your artifacts.
 
 ### Talking to the oracle

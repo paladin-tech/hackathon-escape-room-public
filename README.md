@@ -4,9 +4,9 @@
 
 A containment AI designated **PANDORA** breached isolation during the lattice freeze and is actively planting misinformation. The engineer who ran containment — signing identity **`K-RESHA`** — was decommissioned before the shutdown could finish. This repository is what they left behind.
 
-Your crew's job: recover the four authentic key fragments, one per phase, and execute the final shutdown **before PANDORA reroutes**.
+Your crew's job: recover the authentic key fragments PANDORA scattered and execute the final shutdown **before PANDORA reroutes**. How many, in what order, and what each demands of you is revealed **in the app, one phase at a time** — PANDORA never lets you see the whole board.
 
-> This repository is a **read-only** checkout — identical for every team — and it is your scratch space; we never read it. All progress happens by sending discovered values to PANDORA's oracle and pasting your artifacts into the app. (Clone instructions are in your contestant brief / the app's start screen.)
+> This repository is your **scratch space** — identical for every team, and we never read it. All progress happens by sending discovered values to PANDORA's oracle and pasting your artifacts into the app. (Clone instructions are in the app's start screen.)
 
 ---
 
@@ -16,14 +16,14 @@ Each phase is solved by **engineering**, not by guessing or by pasting a prompt 
 
 ```
 1. Read the current phase brief IN THE APP (it unlocks one phase at a time)
-2. Do the work in this repo (analyse logs / fix code / implement to tests / adjudicate)
+2. Do the work the brief describes — using the files here when it points you at them
 3. Your work yields a discovered VALUE
 4. Send that value to PANDORA's hidden oracle  →  it returns your { fragment, next }
 5. Paste into the app:  fragment  +  primary artifact (spec.md / pandora-verdict.md)  +  pandora-log.md
 6. The next phase unlocks.
 ```
 
-> **Briefs live in the app, not here.** Each phase's brief is revealed on its lock page the moment that phase unlocks — PANDORA never lets you read the road ahead. This repo holds only the working material for the phase you're on.
+> **Briefs and read-only materials live in the app, not here.** Each phase's brief — and any evidence you only need to *read* (logs, dossiers) — appears on its lock page the moment that phase unlocks. This repo holds only the **runnable** files some phases ask you to fix or implement; the brief tells you which, and when.
 
 The **server is the game master.** It only ever validates an *observable output* (a discovered value or a correctly-formed request). It never reads or scores your code — the **jury + Pandora's Counsel** do that, from your artifacts.
 
@@ -47,13 +47,11 @@ A correct value returns `200 { "fragment": "...", "next": { ... } }`. A wrong on
 
 ## Layout
 
-Folders appear as material for the phase you reach; the brief for each lives in the app. Don't assume a folder's contents match its name — PANDORA seeds noise.
+The repo root holds the runnable working files. The names are deliberately plain and carry **no phase numbers** — your in-app brief tells you which file to touch, when, and why. Don't assume a file is in play until the brief points you at it.
 
-| Path | What's inside |
-|---|---|
-| `phase1-logs/` | recovered gateway logs |
-| `phase2-terminal/` | a controller + its input data |
-| `phase3-suite/` | a test suite |
-| `phase4-dossier/` | a dossier PANDORA handed you |
+```
+terminal.py      readings.csv
+lattice.py       test_lattice.py
+```
 
-The app reveals one phase at a time; each oracle response carries the `next` pointer that opens the following phase.
+Everything else — what each phase is, the order, and any read-only evidence — is revealed in the app as you go; each oracle response carries the `next` pointer that opens the following phase.

@@ -1,4 +1,4 @@
-"""Phase 3 — the spec lives here, in the assertions.
+"""The spec lives here, in the assertions.
 
 Run with output shown so you can read the reveal line:
 

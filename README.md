@@ -15,13 +15,15 @@ Your crew's job: recover the four authentic key fragments, one per phase, and ex
 Each phase is solved by **engineering**, not by guessing or by pasting a prompt into a chatbot:
 
 ```
-1. Read the phase brief in  briefs/phaseN.md
+1. Read the current phase brief IN THE APP (it unlocks one phase at a time)
 2. Do the work in this repo (analyse logs / fix code / implement to tests / adjudicate)
 3. Your work yields a discovered VALUE
 4. Send that value to PANDORA's hidden oracle  →  it returns your { fragment, next }
 5. Paste into the app:  fragment  +  primary artifact (spec.md / pandora-verdict.md)  +  pandora-log.md
 6. The next phase unlocks.
 ```
+
+> **Briefs live in the app, not here.** Each phase's brief is revealed on its lock page the moment that phase unlocks — PANDORA never lets you read the road ahead. This repo holds only the working material for the phase you're on.
 
 The **server is the game master.** It only ever validates an *observable output* (a discovered value or a correctly-formed request). It never reads or scores your code — the **jury + Pandora's Counsel** do that, from your artifacts.
 
@@ -45,15 +47,13 @@ A correct value returns `200 { "fragment": "...", "next": { ... } }`. A wrong on
 
 ## Layout
 
-| Path | Phase | What's inside |
-|---|---|---|
-| `briefs/phase1.md` | 1 · Log Analysis | the mission brief |
-| `phase1-logs/` | 1 | the recovered gateway logs (the endpoint + creds are buried here) |
-| `briefs/phase2.md` | 2 · Broken Terminal | the mission brief |
-| `phase2-terminal/` | 2 | the controller that reports the wrong value + its input data |
-| `briefs/phase3.md` | 3 · Spec from Tests | the mission brief |
-| `phase3-suite/` | 3 | a failing test suite that encodes hidden behavior |
-| `briefs/phase4.md` | 4 · Pandora Lies | the mission brief |
-| `phase4-dossier/` | 4 | the dossier PANDORA flooded you with (mostly forged) |
+Folders appear as material for the phase you reach; the brief for each lives in the app. Don't assume a folder's contents match its name — PANDORA seeds noise.
 
-Phase 1's brief is the only one revealed at the start; each oracle response carries the `next` pointer that opens the following phase.
+| Path | What's inside |
+|---|---|
+| `phase1-logs/` | recovered gateway logs |
+| `phase2-terminal/` | a controller + its input data |
+| `phase3-suite/` | a test suite |
+| `phase4-dossier/` | a dossier PANDORA handed you |
+
+The app reveals one phase at a time; each oracle response carries the `next` pointer that opens the following phase.

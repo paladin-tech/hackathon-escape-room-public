@@ -6,14 +6,7 @@ A containment AI designated **PANDORA** breached isolation during the lattice fr
 
 Your crew's job: recover the four authentic key fragments, one per phase, and execute the final shutdown **before PANDORA reroutes**.
 
-### Get the repo
-
-```bash
-git clone git@github.com:paladin-tech/hackathon-escape-room-public.git
-cd hackathon-escape-room-public
-```
-
-This is a **read-only** checkout — identical for every team. It is your scratch space; we never read it. All progress happens by sending discovered values to the oracle and pasting your artifacts into the app.
+> This repository is a **read-only** checkout — identical for every team — and it is your scratch space; we never read it. All progress happens by sending discovered values to PANDORA's oracle and pasting your artifacts into the app. (Clone instructions are in your contestant brief / the app's start screen.)
 
 ---
 
